@@ -47,6 +47,42 @@ npm install
 npm start
 ```
 
+## パッケージング
+
+[Electron Forge](https://www.electronforge.io/) を使用してアプリをパッケージングします。
+
+### 配布パッケージの作成（推奨）
+
+```bash
+cd electron-app
+npm run make
+```
+
+プラットフォームに応じた配布パッケージが `electron-app/out/make/` に生成されます。
+
+| プラットフォーム | 出力形式                                                  |
+| ---------------- | --------------------------------------------------------- |
+| macOS            | `.zip`（`out/make/zip/darwin/`）                          |
+| Windows          | Squirrel インストーラー（`out/make/squirrel.windows/`）   |
+| Linux            | `.deb` / `.rpm`（`out/make/deb/` または `out/make/rpm/`） |
+
+### アプリバンドルのみ作成
+
+インストーラーなしで `.app` バンドルだけを生成したい場合：
+
+```bash
+cd electron-app
+npm run package
+```
+
+出力先: `electron-app/out/DNG to JPEG-darwin-arm64/`
+
+### 注意事項
+
+- **ネイティブアドオンのビルドが必要**: パッケージングの前に `native/` のビルドを完了させてください
+- **ネイティブアドオンの同梱**: `forge.config.ts` で `extraResource: ['../native']` を指定しており、`native/` フォルダがそのままアプリバンドルに含まれます
+- **コード署名（macOS）**: 署名なしの場合、初回起動時に Gatekeeper の警告が表示されることがあります。その場合は右クリック→「開く」で起動してください
+
 ## ネイティブライブラリ API
 
 ```typescript
