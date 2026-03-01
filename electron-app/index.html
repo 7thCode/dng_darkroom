@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DNG → JPEG Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- タイトルバー（macOS hiddenInset用） -->
+      <header id="titlebar">
+        <div class="titlebar-drag"></div>
+        <h1 class="titlebar-title">
+          <span class="icon">🔄</span> DNG → JPEG Converter
+        </h1>
+      </header>
+
+      <main id="main-content">
+        <!-- ドロップゾーン -->
+        <section id="drop-zone" class="card">
+          <div class="drop-zone-inner">
+            <div class="drop-icon">📂</div>
+            <p class="drop-text">DNGファイルをドラッグ＆ドロップ</p>
+            <p class="drop-subtext">またはクリックしてファイルを選択</p>
+          </div>
+          <div id="file-info-badge" class="file-badge hidden">
+            <span id="file-name"></span>
+            <button id="clear-file" class="clear-btn">×</button>
+          </div>
+        </section>
+
+        <!-- コントロール -->
+        <section id="controls" class="card">
+          <div class="control-row">
+            <label class="control-label">品質</label>
+            <div class="slider-container">
+              <input
+                type="range"
+                id="quality-slider"
+                min="1"
+                max="100"
+                value="90"
+              />
+              <span id="quality-value" class="slider-value">90%</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label class="control-label">露出</label>
+            <div class="slider-container">
+              <input
+                type="range"
+                id="exposure-slider"
+                min="-30"
+                max="30"
+                value="0"
+                step="1"
+              />
+              <span id="exposure-value" class="slider-value exposure-value">±0.0 EV</span>
+            </div>
+          </div>
+          <div class="button-row">
+            <button id="preview-btn" class="btn btn-secondary">
+              <span class="btn-icon">👁</span> プレビュー
+            </button>
+            <button id="convert-btn" class="btn btn-primary">
+              <span class="btn-icon">⚡</span> 変換する
+            </button>
+          </div>
+        </section>
+
+        <!-- プログレス -->
+        <section id="progress-section" class="card hidden">
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <p id="progress-text" class="progress-text">変換中...</p>
+        </section>
+
+        <!-- プレビュー -->
+        <section id="preview-section" class="hidden">
+          <div class="preview-grid">
+            <div class="preview-card card">
+              <h3 class="preview-title">入力 (DNG)</h3>
+              <div class="preview-image-container">
+                <img
+                  id="input-preview"
+                  class="preview-image"
+                  alt="入力プレビュー"
+                />
+                <div id="input-loading" class="preview-loading hidden">
+                  <div class="spinner"></div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-card card">
+              <h3 class="preview-title">出力 (JPEG)</h3>
+              <div class="preview-image-container">
+                <img
+                  id="output-preview"
+                  class="preview-image"
+                  alt="出力プレビュー"
+                />
+                <div id="output-placeholder" class="preview-placeholder">
+                  変換後にプレビューが表示されます
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 結果情報 -->
+        <section id="result-section" class="card hidden">
+          <h3 class="result-title">📊 変換結果</h3>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label">入力サイズ</span>
+              <span id="result-input-size" class="result-value">-</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">出力サイズ</span>
+              <span id="result-output-size" class="result-value">-</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">圧縮率</span>
+              <span id="result-compression" class="result-value">-</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">変換時間</span>
+              <span id="result-time" class="result-value">-</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ファイル情報 -->
+        <section id="info-section" class="card hidden">
+          <h3 class="info-title">📋 ファイル情報</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">ファイルサイズ</span>
+              <span id="info-file-size" class="info-value">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">RAWファイル</span>
+              <span id="info-is-raw" class="info-value">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">画像ファイル</span>
+              <span id="info-is-image" class="info-value">-</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">サポート状況</span>
+              <span id="info-is-supported" class="info-value">-</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/renderer.ts"></script>
+  </body>
+</html>

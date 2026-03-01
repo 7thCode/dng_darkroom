@@ -1,0 +1,14 @@
+# Node
+node_modules/
+.vite/
+out/
+
+# Rust
+native/target/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*

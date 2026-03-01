@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Native",
+      "type": "shell",
+      "command": "napi build --platform --release",
+      "options": {
+        "cwd": "${workspaceFolder}/native"
+      },
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "ネイティブアドオン（Rust → .node）をリリースビルド"
+    },
+    {
+      "label": "Start Dev",
+      "type": "shell",
+      "command": "npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}/electron-app"
+      },
+      "group": "none",
+      "problemMatcher": [],
+      "detail": "Electron開発サーバーを起動"
+    },
+    {
+      "label": "Package",
+      "type": "shell",
+      "command": "npm run package",
+      "options": {
+        "cwd": "${workspaceFolder}/electron-app"
+      },
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Electron Forgeでアプリをパッケージング",
+      "dependsOn": "Build Native"
+    },
+    {
+      "label": "Make",
+      "type": "shell",
+      "command": "npm run make",
+      "options": {
+        "cwd": "${workspaceFolder}/electron-app"
+      },
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Electron Forgeでインストーラーを作成",
+      "dependsOn": "Build Native"
+    }
+  ]
+}

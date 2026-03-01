@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Electron: Main Process",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "${workspaceFolder}/electron-app/node_modules/.bin/electron-forge",
+      "runtimeArgs": ["start", "--inspect-electron"],
+      "cwd": "${workspaceFolder}/electron-app",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal",
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceFolder}/electron-app/.vite/build/**/*.js"
+      ],
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Electron: Renderer Process",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}/electron-app",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "webpack:///./~/*": "${workspaceFolder}/electron-app/node_modules/*",
+        "webpack:///./*": "${workspaceFolder}/electron-app/*"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Electron: Full (Main + Renderer)",
+      "configurations": [
+        "Electron: Main Process",
+        "Electron: Renderer Process"
+      ],
+      "stopAll": true
+    }
+  ]
+}
